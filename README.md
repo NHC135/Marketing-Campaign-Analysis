@@ -2,6 +2,25 @@
 
 Analysis toolkit for evaluating paid social campaign performance across Meta, TikTok, and YouTube, covering audience targeting, creative fatigue, and day-of-week timing effects. Includes a Power BI dashboard built on the resulting data and a data warehouse that follows the medallion architecture for a unified place for analytics. The scripts and a separate README for the data warehouse is available in "sql" folder.
 
+**Executive Summary**
+<img width="1444" height="814" alt="executive sum" src="https://github.com/user-attachments/assets/e1fed7ac-5ef4-45a6-bb5e-9ccbb8eba7d1" />
+
+**Performance Trends**
+<img width="1446" height="866" alt="performance trends" src="https://github.com/user-attachments/assets/9cc5eafb-37e4-4142-80e5-4117c037a846" />
+
+**Pacing Report** 
+<img width="1449" height="816" alt="pacing report" src="https://github.com/user-attachments/assets/7b800825-4a40-4df8-9d0a-72d136ab3ab9" />
+
+**Funnel Analysis**
+<img width="1440" height="811" alt="funnel analysis" src="https://github.com/user-attachments/assets/23f9f7ac-2f79-4aa0-b583-70302f5de7b9" />
+
+**Audience Analysis** 
+<img width="1445" height="812" alt="audience analysis" src="https://github.com/user-attachments/assets/33695dd1-4c99-470b-b8a5-340decae60ce" />
+
+**Creative Format**
+<img width="1446" height="813" alt="creative format" src="https://github.com/user-attachments/assets/ea485a54-3adc-4f80-b9a3-0b4815282e69" />
+
+
 ---
 ## Data
 Raw data is simulated dataset that mimics social campaign performance platforms. 
