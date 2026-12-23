@@ -1,39 +1,43 @@
 # Social Campaign Analytics
 
-Analysis toolkit for evaluating paid social campaign performance across Meta, TikTok, and YouTube, covering audience targeting, creative fatigue, and day-of-week timing effects. Includes a Power BI dashboard built on the resulting data and a data warehouse that follows the medallion architecture for a unified place for analytics. The scripts and a separate README for the data warehouse is available in "sql" folder.
+Analysis toolkit for evaluating paid social campaign performance across Meta, TikTok, and YouTube, covering audience targeting, creative fatigue, and day-of-week timing effects. Includes a Power BI dashboard built on the resulting data and a PostgreSQL data warehouse following the medallion architecture. The warehouse scripts and their own README are in the `sql` folder.
 
 ### Dashboard
-![Executive Summary](<img width="1444" height="814" alt="executive sum" src="https://github.com/user-attachments/assets/e1fed7ac-5ef4-45a6-bb5e-9ccbb8eba7d1" />)
+
+<img width="1444" alt="Executive Summary" src="https://github.com/user-attachments/assets/e1fed7ac-5ef4-45a6-bb5e-9ccbb8eba7d1" />
 
 <details>
 <summary><b>View the other five dashboard pages</b></summary>
 
 <br>
 
-**Performance Trends**
+<b>Performance Trends</b>
 
-![Performance Trends](<img width="1446" height="866" alt="performance trends" src="https://github.com/user-attachments/assets/9cc5eafb-37e4-4142-80e5-4117c037a846" />)
+<img width="1444" alt="Performance Trends" src="https://github.com/user-attachments/assets/9cc5eafb-37e4-4142-80e5-4117c037a846" />
 
-**Pacing Report**
+<b>Pacing Report</b>
 
-![Pacing Report](<img width="1449" height="816" alt="pacing report" src="https://github.com/user-attachments/assets/7b800825-4a40-4df8-9d0a-72d136ab3ab9" />)
+<img width="1444" alt="Pacing Report" src="https://github.com/user-attachments/assets/7b800825-4a40-4df8-9d0a-72d136ab3ab9" />
 
-**Funnel Analysis**
+<b>Funnel Analysis</b>
 
-![Funnel Analysis](<img width="1440" height="811" alt="funnel analysis" src="https://github.com/user-attachments/assets/23f9f7ac-2f79-4aa0-b583-70302f5de7b9" />)
+<img width="1444" alt="Funnel Analysis" src="https://github.com/user-attachments/assets/23f9f7ac-2f79-4aa0-b583-70302f5de7b9" />
 
-**Audience Analysis**
+<b>Audience Analysis</b>
 
-![Audience Analysis](<img width="1445" height="812" alt="audience analysis" src="https://github.com/user-attachments/assets/33695dd1-4c99-470b-b8a5-340decae60ce" />)
+<img width="1444" alt="Audience Analysis" src="https://github.com/user-attachments/assets/33695dd1-4c99-470b-b8a5-340decae60ce" />
 
-**Creative & Format**
+<b>Creative &amp; Format</b>
 
-![Creative Format](<img width="1446" height="813" alt="creative format" src="https://github.com/user-attachments/assets/ea485a54-3adc-4f80-b9a3-0b4815282e69" />)
+<img width="1444" alt="Creative and Format" src="https://github.com/user-attachments/assets/ea485a54-3adc-4f80-b9a3-0b4815282e69" />
 
 </details>
+
 ---
+
 ## Data
-Raw data is simulated dataset that mimics social campaign performance platforms. 
+
+Raw data is a simulated dataset that mimics social campaign performance platforms.
 Source exports live in `social_campaign_analytics_raw_data/`:
 
 | File | Grain | Description |
@@ -52,13 +56,14 @@ Key metrics used throughout: `roas`, `ctr`, `cvr`, `cpa`, `cpm`, `cpc`, `frequen
 Three brands are represented in the sample data — ByteBrew, NovaSkin, and UrbanFit — across Awareness, Consideration, Conversion, and Engagement objectives.
 
 ---
+
 ## Data Model
 
 The Power BI dashboard is built on a star schema: `fact_campaign_daily` at the center, joined to four dimension tables, created by Power Query.
 
-`fact_campaign_daily` is the hub, with one row per campaign × platform × ad format × audience segment × day. Each dimension joins to it one-to-many:  
+`fact_campaign_daily` is the hub, with one row per campaign × platform × ad format × audience segment × day. Each dimension joins to it one-to-many:
 
-<img width="730" height="633" alt="data modelling" src="https://github.com/user-attachments/assets/8931ffd8-8fda-45c4-9d11-d28e65807cef" />
+<img width="730" alt="Data model" src="https://github.com/user-attachments/assets/8931ffd8-8fda-45c4-9d11-d28e65807cef" />
 
 | Dimension | Key | Attributes | Joins to fact on |
 |---|---|---|---|
@@ -70,6 +75,7 @@ The Power BI dashboard is built on a star schema: `fact_campaign_daily` at the c
 `fact_campaign_daily` also carries the full metric set (impressions, reach, spend, revenue, roas, ctr, cvr, clicks, conversions, cpa, etc.) — see the fact table description in Data.
 
 ---
+
 ## Business Questions
 
 Questions this project is built to answer, and where each is addressed:
@@ -86,6 +92,7 @@ Questions this project is built to answer, and where each is addressed:
 | Do funnel conversion rates vary meaningfully by brand or platform? | `funnel_analysis.csv`; Dashboard - Funnel Analysis | UrbanFit converts at 9% intent-to-conversion across all three platforms vs. 5% for ByteBrew/NovaSkin, suggesting stronger bottom-funnel creative or offer |
 | Which campaigns are over- or under-pacing against budget and targets? | `pacing_report.csv`; Dashboard - Pacing Report | Only 22% of campaigns are on track; 44% are underpacing and 33% are overpacing against budget targets |
 | Is spend pacing translating into proportional conversion volume, or are we buying volume without results? | `pacing_report.csv`; Dashboard - Pacing Report | Product Launch Wave 1 is overspending at 164-165% of budget pace across all platforms while converting at only 61-100% of its conversion target |
+
 ---
 
 ## Analyses
@@ -94,11 +101,14 @@ Questions this project is built to answer, and where each is addressed:
 
 **`Market Campaign.pbix`** — Power BI dashboard consuming the raw data and script outputs above, across six pages: Executive Summary, Performance Trends, Audience Analysis, Creative & Format, Funnel Analysis, and Pacing Report.
 
+---
+
 ## Setup
 
 ```bash
 pip install pandas numpy scipy
 ```
+
 ---
 
 ## Usage
@@ -109,7 +119,7 @@ Run each script from the project root:
 python Weekday_vs_Weekend_lift.py
 ```
 
-Note: `Weekday_vs_Weekend_lift.py` currently reference `fact_campaign_daily.csv` via a hardcoded local path — update the `filepath` variable at the top of each script if your CSVs live in `social_campaign_analytics_raw_data/` or a different location.
+Note: `Weekday_vs_Weekend_lift.py` references `fact_campaign_daily.csv` via a hardcoded local path — update the `filepath` variable at the top of the script if your CSVs live in `social_campaign_analytics_raw_data/` or a different location.
 
 ---
 
@@ -121,6 +131,7 @@ social_campaign_analytics/
 ├── Weekday_vs_Weekend_lift.py
 ├── weekend_weekday_lift.csv
 ├── Market Campaign.pbix
+├── sql/                              # PostgreSQL medallion warehouse (bronze/silver/gold) + its own README
 └── social_campaign_analytics_raw_data/
     ├── fact_campaign_daily.csv
     ├── campaign_summary.csv
